@@ -29,7 +29,7 @@ A SaaS-like feature-flag management system with a Node.js/Express backend and th
 | Database   | SQLite (via sql.js - pure WASM) |
 | Auth       | Custom JWT (jsonwebtoken)   |
 | Passwords  | bcryptjs                    |
-| Frontend   | Plain HTML / CSS / JS       |
+| Frontend   | React + Vite + Vanilla CSS (Glassmorphism UI) |
 
 ## Quick Start
 
@@ -44,13 +44,17 @@ npm start
 
 The API server starts at **http://localhost:3000**.
 
-### 2. Open Frontend Apps
+### 2. Start React Frontend (Vite)
 
-Open each HTML file directly in your browser (no build step needed):
+Open a second terminal window:
 
-- **Super Admin**: `frontend-super-admin/index.html`
-- **Admin**: `frontend-admin/index.html`
-- **User**: `frontend-user/index.html`
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The React frontend starts at **http://localhost:5173**. Use the top **Portal Switcher Navbar** to seamlessly jump between the End User, Org Admin, and Super Admin portals!
 
 ### 3. Test the Flow
 
@@ -119,11 +123,21 @@ multi-tenant-feature-flags/
 │       ├── auth.routes.js   # Login & signup
 │       ├── org.routes.js    # Organization CRUD
 │       └── flags.routes.js  # Feature flag CRUD + check
-├── frontend-super-admin/
-│   └── index.html
-├── frontend-admin/
-│   └── index.html
-├── frontend-user/
-│   └── index.html
+├── frontend/
+│   ├── package.json
+│   ├── index.html
+│   └── src/
+│       ├── main.jsx
+│       ├── App.jsx
+│       ├── index.css            # Design tokens & glassmorphism UI
+│       ├── components/
+│       │   ├── Navbar.jsx       # Portal switcher header
+│       │   └── Alert.jsx        # Feedback banners
+│       ├── context/
+│       │   └── AuthContext.jsx  # JWT token & session state
+│       └── apps/
+│           ├── User/            # End User Portal
+│           ├── Admin/           # Org Admin Portal
+│           └── SuperAdmin/      # Super Admin Portal
 └── README.md
 ```
