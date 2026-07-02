@@ -33,28 +33,21 @@ A SaaS-like feature-flag management system with a Node.js/Express backend and th
 
 ## Quick Start
 
-### 1. Install & Start Backend
+### 1. One-Command Setup & Launch (Recommended)
+
+Thanks to the root monorepo setup, you can install dependencies for both the backend and frontend, seed the database, and start **both servers simultaneously** with a single command from the project root:
 
 ```bash
-cd backend
 npm install
-npm run seed   # (Optional) Seed DB with sample data
-npm start
-```
-
-The API server starts at **http://localhost:3000**.
-
-### 2. Start React Frontend (Vite)
-
-Open a second terminal window:
-
-```bash
-cd frontend
-npm install
+npm run seed     # (Optional) Seed SQLite DB with sample organizations & flags
 npm run dev
 ```
 
-The React frontend starts at **http://localhost:5173**. Use the top **Portal Switcher Navbar** to seamlessly jump between the End User, Org Admin, and Super Admin portals!
+This will automatically launch:
+- **Backend API Server**: http://localhost:3000
+- **React Vite Frontend**: http://localhost:5173
+
+*(Alternatively, you can run them individually by entering the `backend/` and `frontend/` folders and running `npm start` and `npm run dev`).*
 
 ### 3. Test the Flow
 
